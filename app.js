@@ -48,12 +48,24 @@ function save(next) {
   return true;
 }
 
+function moveLink(id, direction) {
+  const from = items.findIndex((item) => item.id === id);
+  const to = from + direction;
+  if (from < 0 || to < 0 || to >= items.length) return;
+  const next = [...items];
+  [next[from], next[to]] = [next[to], next[from]];
+  if (save(next)) {
+    document.querySelectorAll(".row")[to]
+      ?.querySelector(direction < 0 ? ".move-up" : ".move-down")?.focus();
+  }
+}
+
 function render() {
   const list = $("links");
   list.replaceChildren();
   $("empty").hidden = items.length !== 0;
   list.hidden = items.length === 0;
-  for (const item of items) {
+  for (const [index, item] of items.entries()) {
     const row = document.createElement("li"); row.className = "row";
     const link = document.createElement("a"); link.className = "link";
     link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
@@ -63,7 +75,16 @@ function render() {
     link.append(title, domain, arrow);
     const edit = document.createElement("button"); edit.className = "edit"; edit.type = "button"; edit.textContent = "수정";
     edit.setAttribute("aria-label", `${item.title} 수정`); edit.addEventListener("click", () => openEditor(item));
-    row.append(link, edit); list.append(row);
+    const order = document.createElement("span"); order.className = "order";
+    for (const [direction, className, label, symbol] of [[-1, "move-up", "위로 이동", "↑"], [1, "move-down", "아래로 이동", "↓"]]) {
+      const button = document.createElement("button");
+      button.className = `move ${className}`; button.type = "button";
+      button.textContent = symbol; button.setAttribute("aria-label", `${item.title} ${label}`);
+      button.title = label; button.disabled = index + direction < 0 || index + direction >= items.length;
+      button.addEventListener("click", () => moveLink(item.id, direction));
+      order.append(button);
+    }
+    row.append(link, order, edit); list.append(row);
   }
 }
 
