@@ -1,33 +1,25 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f9fb" />
-    <meta name="description" content="홍주성의 웹사이트와 채널을 모아 둔 링크 서랍" />
-    <title>홍주성의 링크 서랍</title>
-    <link rel="stylesheet" href="./style.css?v=2" />
-    <script src="./app.js?v=2" defer></script>
-  </head>
-  <body>
-    <main class="page">
-      <header class="header"><span class="header-name">내 링크</span><span class="header-note">홍주성의 링크 서랍</span></header>
-      <div class="title-row"><h1>내 웹사이트</h1><button class="primary" id="add" type="button">＋ 링크 추가</button></div>
-      <p class="storage-note">링크 수정 내용은 이 브라우저에 저장돼. 다른 기기에서도 쓰려면 아래에서 파일로 옮겨 줘.</p>
-      <p id="notice" class="notice" role="status" hidden></p>
-      <ul id="links" class="links"></ul>
-      <p id="empty" class="empty" hidden>등록된 링크가 없어. 링크를 추가해 줘.</p>
-      <div class="backup"><button id="export" type="button">링크 내보내기</button><button id="import" type="button">링크 가져오기</button><input id="import-file" type="file" accept="application/json,.json" hidden /></div>
-    </main>
-
-    <dialog id="editor" aria-labelledby="editor-title">
-      <form id="link-form">
-        <div class="dialog-top"><h2 id="editor-title">링크 추가</h2><button id="close" class="close" type="button" aria-label="닫기">×</button></div>
-        <label>이름<input id="title" name="title" maxlength="100" required placeholder="웹사이트 이름" /></label>
-        <label>주소<input id="url" name="url" type="url" maxlength="2000" required placeholder="https://" /></label>
-        <p id="form-error" class="form-error" role="alert" hidden></p>
-        <div class="actions"><button id="remove" class="remove" type="button" hidden>삭제</button><button id="cancel" class="secondary" type="button">취소</button><button class="primary" type="submit">저장</button></div>
-      </form>
-    </dialog>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>링크 서랍으로 이동</title>
+  <link rel="canonical" href="https://juseong-links.josephhhong-prcareer.workers.dev/">
+  <script src="./redirect.js" defer></script>
+  <style>body{font-family:system-ui,sans-serif;background:#f7f9fb;color:#1c2734;margin:0;padding:64px 24px}main{max-width:560px;margin:auto}h1{font-size:24px}p{line-height:1.7}a,button{font:inherit;color:#244f7a}button{padding:10px 16px;background:white;border:1px solid #b9cbdc;border-radius:8px;cursor:pointer}a{display:inline-block;margin-top:16px}#backup-note{margin:24px 0;padding:18px;background:white;border-radius:10px}</style>
+</head>
+<body>
+<main>
+  <h1>링크 서랍으로 이동</h1>
+  <p id="status">이메일 인증으로 보호되는 새 링크 서랍으로 이동하고 있어.</p>
+  <section id="backup-note" hidden>
+    <p>이 브라우저에 이전 링크가 저장돼 있어. 백업 파일을 내려받은 뒤 새 사이트의 ‘링크 가져오기’로 옮길 수 있어.</p>
+    <button id="backup" type="button">이전 링크 백업</button>
+  </section>
+  <a id="continue" href="https://juseong-links.josephhhong-prcareer.workers.dev/">새 링크 서랍 열기</a>
+  <noscript><p>위의 ‘새 링크 서랍 열기’를 눌러 줘.</p></noscript>
+</main>
+</body>
 </html>
